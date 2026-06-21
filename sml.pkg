@@ -1,0 +1,6 @@
+package github.com/sjqtentacles/sml-qrcode
+
+require {
+  github.com/sjqtentacles/sml-image
+  github.com/sjqtentacles/sml-raster
+}

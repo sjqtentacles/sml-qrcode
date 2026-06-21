@@ -1,0 +1,15 @@
+(* Test executable basis: the library (with vendored deps) plus harness/runner. *)
+
+$(SML_LIB)/basis/basis.mlb
+
+../src/qrcode.mlb
+
+harness.sml
+support.sml
+fixtures.sml
+test_gf.sml
+test_matrix.sml
+test_penalty.sml
+test_image.sml
+entry.sml
+main.sml

@@ -1,0 +1,8 @@
+(* MLB for the sml-qrcode library: the vendored sml-raster (which transitively
+ * pulls in sml-image, sml-inflate and sml-color) plus the QR sources.
+ * The dependency .mlb is brought in WITHOUT a `local` wrapper so consumers may
+ * use Image / Raster alongside QrCode. *)
+$(SML_LIB)/basis/basis.mlb
+../lib/github.com/sjqtentacles/sml-raster/sources.mlb
+qrcode.sig
+qrcode.sml
