@@ -1,5 +1,7 @@
 # sml-qrcode
 
+[![CI](https://github.com/sjqtentacles/sml-qrcode/actions/workflows/ci.yml/badge.svg)](https://github.com/sjqtentacles/sml-qrcode/actions/workflows/ci.yml)
+
 Pure Standard ML **QR Code** (model 2) generator — Reed-Solomon over GF(256),
 all eight data-mask patterns with lowest-penalty selection, and full
 format/version information — with **no FFI and no external dependencies**.
