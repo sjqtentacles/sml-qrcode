@@ -33,7 +33,7 @@ Everything is total and deterministic, byte-identical across compilers.
 
 ## Status
 
-- 96 assertions, green on MLton and Poly/ML.
+- 106 assertions, green on MLton and Poly/ML.
 - Vendored `sml-image` / `sml-raster` only (themselves dependency-free besides
   `sml-inflate` / `sml-color`); deterministic across compilers.
 - Validated module-for-module against the [segno](https://github.com/heuer/segno)

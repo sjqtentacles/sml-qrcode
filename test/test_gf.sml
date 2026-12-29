@@ -60,5 +60,28 @@ struct
            Harness.checkIntList ("rsEncode " ^ label)
              (ec, Q.rsEncode (data, List.length ec)))
         Fixtures.rsVectors
+
+      val _ = Harness.section "Gf.pow with large exponents"
+      (* log 142 = 254, so log * k passes 2^31 long before k does. *)
+      val () = Harness.checkInt "Gf.pow (142, 10000000)"
+                 (Q.Gf.exp 80, Q.Gf.pow (142, 10000000))
+      val () = Harness.checkInt "Gf.pow (2, 2147483647)"
+                 (Q.Gf.exp 127, Q.Gf.pow (2, 2147483647))
+      val () = Harness.checkInt "Gf.pow (142, ~10000000) is the inverse"
+                 (Q.Gf.inv (Q.Gf.pow (142, 10000000)), Q.Gf.pow (142, ~10000000))
+      val () = Harness.checkInt "Gf.pow (2, 255) wraps to 1" (1, Q.Gf.pow (2, 255))
+
+      val _ = Harness.section "Reed-Solomon length boundaries"
+      fun raisesQR f = (ignore (f ()); false) handle Q.QR _ => true | _ => false
+      val () = Harness.checkIntList "rsGeneratorExp 0 = []" ([], Q.rsGeneratorExp 0)
+      val () = Harness.checkIntList "rsGeneratorExp 1 = [0]" ([0], Q.rsGeneratorExp 1)
+      val () = Harness.checkIntList "rsEncode with ecLen 0 = []"
+                 ([], Q.rsEncode ([1, 2, 3], 0))
+      val () = Harness.checkIntList "rsEncode with ecLen 1 is the xor"
+                 ([0], Q.rsEncode ([1, 2, 3], 1))
+      val () = Harness.check "rsGeneratorExp ~1 raises QR"
+                 (raisesQR (fn () => Q.rsGeneratorExp ~1))
+      val () = Harness.check "rsEncode with ecLen ~1 raises QR"
+                 (raisesQR (fn () => Q.rsEncode ([1, 2, 3], ~1)))
     in () end
 end

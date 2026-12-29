@@ -58,7 +58,7 @@ struct
     fun pow (x, k) =
       if k = 0 then 1
       else if x = 0 then 0
-      else exp ((log x * k) mod 255)
+      else exp ((log x * (k mod 255)) mod 255)   (* reduce k first: no overflow *)
     fun inv x =
       if x = 0 then raise QR "Gf.inv 0"
       else exp ((255 - log x) mod 255)
@@ -72,6 +72,9 @@ struct
      alpha^0 term), length `degree`. Computed as the product
      (x-alpha^0)(x-alpha^1)...(x-alpha^(degree-1)). *)
   fun rsGeneratorInt degree =
+    if degree < 0 then raise QR "negative error-correction length"
+    else if degree = 0 then []
+    else
     let
       val result = Array.array (degree, 0)
       val () = Array.update (result, degree - 1, 1)
@@ -90,13 +93,16 @@ struct
                   ; inner (j + 1) )
             in inner 0 end
           ; outer (i + 1, Gf.mul (root, 2)) )
-      val () = if degree <= 0 then () else outer (0, 1)
+      val () = outer (0, 1)
     in Array.foldr (op ::) [] result end
 
   fun rsGeneratorExp degree = List.map Gf.log (rsGeneratorInt degree)
 
   (* Reed-Solomon error-correction codewords for `data`, exactly `ecLen`. *)
   fun rsEncode (data, ecLen) =
+    if ecLen < 0 then raise QR "negative error-correction length"
+    else if ecLen = 0 then []
+    else
     let
       val divisor = Vector.fromList (rsGeneratorInt ecLen)
       val result = Array.array (ecLen, 0)
@@ -114,7 +120,7 @@ struct
               ( Array.update (result, i,
                   ixor (Array.sub (result, i), Gf.mul (Vector.sub (divisor, i), factor)))
               ; acc (i + 1) )
-        in if ecLen = 0 then () else acc 0 end
+        in acc 0 end
       val () = List.app perByte data
     in Array.foldr (op ::) [] result end
 
