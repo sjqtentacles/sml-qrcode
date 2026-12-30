@@ -46,12 +46,14 @@ sig
   (* Reed-Solomon generator polynomial for `ecLen` error-correction codewords,
      returned as its coefficients in alpha-EXPONENT form, EXCLUDING the leading
      (alpha^0) term; the result has length `ecLen`. This matches the standard
-     QR generator-polynomial table. *)
+     QR generator-polynomial table. `rsGeneratorExp 0` is []; a negative
+     `ecLen` raises `QR`. *)
   val rsGeneratorExp : int -> int list
 
   (* Reed-Solomon error-correction codewords for the given data codewords.
      `rsEncode (data, ecLen)` returns exactly `ecLen` codewords (each 0..255).
-     Data codewords must be field elements (0..255). *)
+     Data codewords must be field elements (0..255). A negative `ecLen`
+     raises `QR`. *)
   val rsEncode : int list * int -> int list
 
   (* A QR symbol module matrix: row-major, `m sub i sub j`, true = dark. *)
